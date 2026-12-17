@@ -198,5 +198,10 @@ macos/main.swift            SwiftUI/AppKit menu-bar app, HUD and onboarding
 macos/build.sh              builds and signs Jarvis.app
 macos/Info.plist            bundle metadata
 requirements.txt            Python dependencies
+LICENSE                     MIT license
 docs/ARCHITECTURE.md         internals and protocol
 ```
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
