@@ -1,0 +1,32 @@
+# Extra tools for the persistent Jarvis DSH profile.
+# Applied on top of the `jarvis` profile by the Python SDK at launch.
+- insert:
+    - id: mcp-safari
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: safari
+        transport: stdio
+        command: /usr/bin/safaridriver
+        args: ['--mcp']
+        startupTimeoutMs: 30000
+
+    - id: mcp-home-assistant
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ha
+        transport: streamable-http
+        url: http://homeassistant.local:8123/api/mcp
+        headers:
+          Authorization: !!js "(() => { try { const t = process.getBuiltinModule('node:child_process').execFileSync('/usr/bin/security', ['find-generic-password', '-s', process.env.JARVIS_HA_TOKEN_SERVICE || 'jarvis.home-assistant', '-w'], { encoding: 'utf8' }).trim(); return 'Bearer ' + t; } catch (e) { return 'Bearer '; } })()"
+        startupTimeoutMs: 30000
+        reconnect:
+          maxAttempts: 1000
+
+    # Computer use is normally PTC-only. This profile is a single native agent,
+    # so register the CUA provider globally instead.
+    - id: cua-provider-registry
+      name: '@deepseek-ai/dsh-computer-use'
+    - id: cua
+      name: '@deepseek-ai/dsh-experimental-cua-macos'
+      config:
+        agentPreset: false

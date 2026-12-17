@@ -1,0 +1,8 @@
+# Tested with Python 3.12 on macOS 14+.
+deepseek-harness-sdk==0.2.2rc2
+faster-whisper==1.2.1
+openwakeword==0.6.0
+sounddevice==0.5.6
+numpy==2.5.5
+onnxruntime==1.32.0
+scipy==1.18.1
