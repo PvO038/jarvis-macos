@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+venv/
+.env
+macos/build/
+*.pem
+*.key
+*.p12
+*.crt
